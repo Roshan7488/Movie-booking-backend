@@ -27,8 +27,9 @@ bookingRoutes(app);
 showRoutes(app);
 paymentRoutes(app);
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server is running on http://localhost:${process.env.PORT}`);
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
   mongoose.connect(process.env.DB_URL).then(()=>{console.log("Successfully connected to mongoose");
   }).catch((err)=>{
     console.error("Error connecting to mongoose:", err);
